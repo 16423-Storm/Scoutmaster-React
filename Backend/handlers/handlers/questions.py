@@ -303,10 +303,13 @@ async def handleUpdateQuestion(
         )
         return
 
+    questionId = str(content.get("id"))
+    changes = {k: v for k, v in (content.get("changes") or {}).items() if v is not None}
     questionData = groupData[group]["prescout"]["structure"].get(content.get("id"))
-
-    if questionData:
-        questionData.update(content.get("changes"))
+    
+    if questionData is not None:
+        oldType = questionData.get("type")
+        questionData.update(changes)
 
         if questionData.get("type") != "r":
             questionData.pop("minmax", None)
@@ -317,6 +320,10 @@ async def handleUpdateQuestion(
         if questionData.get("type") not in ("mc", "sc"):
             questionData.pop("opt", None)
 
+        if "type" in changes and changes["type"] != old_type:
+            for team in groupData[group]["prescout"].get("teams", {}).values():
+                team.get("data", {}).pop(questionId, None)
+
     for team in groupData[group]["prescout"].get("teams", {}).values():
         team.get("data", {}).pop(content.get("id"), None)
 
@@ -325,7 +332,10 @@ async def handleUpdateQuestion(
         group,
         {
             "type": "updateQuestion",
-            "content": content
+            "content": {
+                "id": questionId,
+                "changes": changes
+            }
         },
         exclude=websocket
     )
