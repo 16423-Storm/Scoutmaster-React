@@ -8,7 +8,7 @@ const serverURL = import.meta.env.VITE_PYTHON_SERVER_URL;
 const serverBaseURL = serverURL?.startsWith("http")
     ? serverURL
     : `https://${serverURL}`;
-const webURL = "https://ftcscoutmaster.xyz/";
+const webURL = "https://scoutmaster.ca/";
 
 export const supabase = createClient(supabaseUrl, supabaseKey, {
     auth: {
@@ -40,7 +40,7 @@ export async function signUp(data: UserData): Promise<"Success" | `Error`> {
         email: data.email,
         password: data.password,
         options: {
-            emailRedirectTo: `https://ftcscoutmaster.xyz/?redirect=/choice`,
+            emailRedirectTo: `https://scoutmaster.ca/?redirect=/choice`,
         },
     });
 
@@ -167,7 +167,7 @@ export async function joinGroup(groupId: number): Promise<boolean> {
 
 export async function createGroup(): Promise<boolean> {
     try {
-        console.log("Got into creategroup")
+        console.log("Got into creategroup");
         const {
             data: { session },
         } = await supabase.auth.getSession();
@@ -178,7 +178,7 @@ export async function createGroup(): Promise<boolean> {
         if (!token) {
             return false;
         }
-        console.log("Got token")
+        console.log("Got token");
 
         const response = await fetch(`${serverBaseURL}/creategroup`, {
             method: "POST",
@@ -188,7 +188,7 @@ export async function createGroup(): Promise<boolean> {
             },
         });
 
-        console.log(response)
+        console.log(response);
 
         if (!response.ok) return false;
 

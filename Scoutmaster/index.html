@@ -18,14 +18,14 @@
         />
         <meta
             property="og:image"
-            content="https://ftcscoutmaster.xyz/og-image.png"
+            content="https://scoutmaster.ca/og-image.png"
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Scoutmaster FTC scouting tool" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ftcscoutmaster.xyz/" />
+        <meta property="og:url" content="https://scoutmaster.ca/" />
         <meta property="og:site_name" content="Scoutmaster" />
         <meta property="og:locale" content="en_CA" />
 
@@ -37,24 +37,29 @@
         />
         <meta
             name="twitter:image"
-            content="https://ftcscoutmaster.xyz/og-image.png"
+            content="https://scoutmaster.ca/og-image.png"
         />
         <meta
             name="twitter:image:alt"
             content="Scoutmaster FTC scouting tool"
         />
 
-        <link rel="canonical" href="https://ftcscoutmaster.xyz/" />
+        <link rel="canonical" href="https://scoutmaster.ca/" />
         <meta name="robots" content="index, follow" />
 
         <script>
             (function () {
-                const searchParams = new URLSearchParams(window.location.search);
+                const searchParams = new URLSearchParams(
+                    window.location.search,
+                );
                 const targetRoute = searchParams.get("redirect");
-                if (targetRoute && !window.location.hash.includes(targetRoute)) {
+                if (
+                    targetRoute &&
+                    !window.location.hash.includes(targetRoute)
+                ) {
                     searchParams.delete("redirect");
-                    const remainingSearch = searchParams.toString() 
-                        ? "?" + searchParams.toString() 
+                    const remainingSearch = searchParams.toString()
+                        ? "?" + searchParams.toString()
                         : "";
                     const newUrl =
                         window.location.origin +
@@ -62,7 +67,7 @@
                         "#" +
                         targetRoute +
                         remainingSearch;
-                        
+
                     window.location.href = newUrl;
                 }
             })();
