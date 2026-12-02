@@ -247,6 +247,12 @@
     width: 100%;
 }
 
+/* Use the app's password visibility control instead of the browser control. */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
 .desktop-signup-eye-icon {
     position: absolute;
     right: 10px;
