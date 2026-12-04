@@ -42,7 +42,7 @@ Now that the behaviour rules are set, there are some other rules related to code
 
 - **RELAVENT VARIABLE NAMES** - Don't name a boolean "pizza" if it has nothing to do with pizza
 
-- **AVOID "ANY" TYPE** - Pretty much this entire codebase is written in typescript, and typescript forces types onto variables, do not try to get around this by using the any type, there is a reason it enforces types.
+- **AVOID "ANY" TYPE** - Pretty much this entire codebase is written in typescript, and typescript forces types onto variables, do not try to get around this by using the any type, there is a reason it enforces types. This will be reviewed on a case by case basis, if you need to use any type, explain why in the pull request and/or issue.
 
 - **FOLLOW CSS STRUCTURE** - This is if you write any css, there is a very specific class naming structure, it is: DEVICE-PAGE-SUBPAGE-COMPONENT, this means that a container that is for desktop, on the dashboard page, inside the prescout subpage would be DESKTOP-DASH-PRESCOUT-CONTAINER
 
