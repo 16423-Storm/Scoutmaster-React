@@ -320,7 +320,7 @@ async def handleUpdateQuestion(
         if questionData.get("type") not in ("mc", "sc"):
             questionData.pop("opt", None)
 
-        if "type" in changes and changes["type"] != old_type:
+        if "type" in changes and changes["type"] != oldType:
             for team in groupData[group]["prescout"].get("teams", {}).values():
                 team.get("data", {}).pop(questionId, None)
 
