@@ -10,12 +10,13 @@ import pa from "../localization/pa.json";
 import ro from "../localization/ro.json";
 import tr from "../localization/tr.json";
 import ua from "../localization/ua.json";
+import zh from "../localization/zh.json";
 
 const browserLanguage =
     typeof navigator !== "undefined" ? navigator.language.slice(0, 2) : "en";
 
 // const supportedLanguages = ["en", "fr", "es", "pt", "ro", "tr"];
-const supportedLanguages = ["en", "es", "hi", "pa", "tr", "ua", "ro"];
+const supportedLanguages = ["en", "es", "hi", "pa", "tr", "ua", "ro", "zh"];
 const defaultLanguage = supportedLanguages.includes(browserLanguage)
     ? browserLanguage
     : "en";
@@ -33,7 +34,8 @@ i18n.use(initReactI18next).init({
         // ro: { translation: ro },
         tr: { translation: tr },
         ua: { translation: ua },
-        ro: { translation: ro }
+        ro: { translation: ro },
+        zh: { translation: zh },
     },
     interpolation: {
         escapeValue: false,
@@ -48,6 +50,7 @@ export const languages = [
     { code: "ua", label: "UA", flag: "UA" },
     { code: "hi", label: "HI", flag: "IN" },
     { code: "pa", label: "PA", flag: "IN" },
+    { code: "zh", label: "ZH", flag: "CN" },
     // { code: "fr", label: "FR", flag: "FR" },
     // { code: "pt", label: "PT", flag: "PT" },
     // { code: "ro", label: "RO", flag: "RO" }
