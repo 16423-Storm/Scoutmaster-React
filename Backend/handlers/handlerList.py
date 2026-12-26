@@ -5,6 +5,7 @@ from handlers.handlers.sections import *
 from handlers.handlers.questions import *
 from handlers.handlers.summary import *
 from handlers.handlers.group import *
+from handlers.handlers.admin_auth import *
 
 handlers = {
     "compCodeChange": handleCompCodeChange,
@@ -36,5 +37,6 @@ handlers = {
 
     "addInvite": handleAddInvite,
     "deleteInvite": handleDeleteInvite,
-    "deleteMember": handleDeleteMember
+    "deleteMember": handleDeleteMember,
+    "setAdmin": handleSetAdmin
 }

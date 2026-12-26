@@ -158,6 +158,12 @@ MoveQuestionPayload = tuple[
 class UpdateSummaryPayload(StrictModel):
     changes: SummaryChanges
 
+class SetAdminPayload(StrictModel):
+    id: Annotated[str, Field(min_length=36, max_length=36)]
+    isAdmin: bool
+
+
+
 UpdateGroupTeamPayload = Annotated[str, StringConstraints(pattern=r"^-?[0-9]{1,6}$")]
 
 AddInvitePayload = Annotated[str, Field(max_length=80)]
@@ -180,6 +186,10 @@ DeleteMemberPayload = Annotated[str, Field(min_length=36, max_length=36)]
 #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 #########################################
 
+class SetAdminMsg(StrictModel):
+    type: Literal["setAdmin"]
+    requestId: IdStr
+    content: SetAdminPayload
 class CompCodeChangeMsg(StrictModel):
     type: Literal["compCodeChange"]
     requestId: IdStr
@@ -325,7 +335,8 @@ WebSocketIncomingMessage = Annotated[
         UpdateGroupTeamMsg,
         AddInviteMsg,
         DeleteInviteMsg,
-        DeleteMemberMsg
+        DeleteMemberMsg,
+        SetAdminMsg
     ],
     Field(discriminator="type")
 ]

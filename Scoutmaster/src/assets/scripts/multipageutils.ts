@@ -50,9 +50,8 @@ export async function useSignedIn(): Promise<boolean> {
  * @returns true | false
  */
 export function useIsAdmin(): true | false {
-    const sessionData = localStorage.getItem(
-        "sb-tgptsuzheleshmtesbcx-auth-token",
-    );
+    const projectRef = new URL(import.meta.env.VITE_SUPABASE_URL).hostname.split(".")[0];
+    const sessionData = localStorage.getItem(`sb-${projectRef}-auth-token`);
     const group = localStorage.getItem("group");
 
     if (!sessionData || !group) {
