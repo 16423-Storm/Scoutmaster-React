@@ -10,6 +10,43 @@ import { sendMessage } from "../serverutils/realtime";
 // "invited": [],
 // "groupsettings": {"stc": false}
 
+export async function setAdmin(
+    id: string,
+    isAdmin: boolean,
+    sendServer: boolean = true,
+) {
+    try {
+        if (sendServer) {
+            const confirmed = await sendMessage({
+                type: "setAdmin",
+                content: { id, isAdmin },
+                requestId: nanoid(10),
+            });
+
+            if (!confirmed) {
+                errorToast(i18n.t("seterror"), 3000);
+                return;
+            }
+        }
+
+        // Read after the await so changes made in the meantime are kept
+        const data = localStorage.getItem("group");
+        if (!data) return;
+
+        const parsed = JSON.parse(data);
+        parsed.members = parsed.members.map(
+            (member: { id: string; email: string; isAdmin: boolean }) =>
+                member.id === id ? { ...member, isAdmin } : member,
+        );
+
+        localStorage.setItem("group", JSON.stringify(parsed));
+        useMembers.getState().setMembers(getMembers());
+    } catch (e) {
+        console.error("ERROR: Could not set admin:", e);
+        errorToast(i18n.t("seterror"), 3000);
+    }
+}
+
 export function getMembers() {
     const data = localStorage.getItem("group");
     if (!data) {

@@ -1,6 +1,5 @@
 import { supabase } from "../auth";
 import i18n from "../localization";
-
 import {
     hydrate,
     addTeam,
@@ -29,6 +28,7 @@ import {
     updateNote,
 } from "../localstorage";
 import {
+    setAdmin,
     addInvite,
     addMember,
     deleteInvite,
@@ -173,6 +173,9 @@ export async function connectToSession(): Promise<WebSocket | null> {
                 }
             }
 
+            if (message?.type === "setAdmin") {
+                setAdmin(message.content.id, message.content.isAdmin, false);
+            }
             if (message?.type === "addTeam") {
                 addTeam(
                     message.content.num,
