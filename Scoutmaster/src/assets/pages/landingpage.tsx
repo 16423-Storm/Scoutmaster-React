@@ -33,6 +33,7 @@ import { PrivacyPolicy, TOS } from "./components/policies.js";
 import StormLogo from "../images/contributors/storm.png";
 import AsteriaLogo from "../images/contributors/asteria.jpg";
 import BruteForceLogo from "../images/contributors/bruteforce.png";
+import { href } from "react-router-dom";
 
 function LandingPage() {
     const { t } = useTranslation();
@@ -170,6 +171,13 @@ function LandingPage() {
                                     src={StormLogo}
                                     alt="16423 Storm Logo"
                                     className="phone-landing-contributorlogo"
+                                    onClick={() =>
+                                        window.open(
+                                            "https://www.instagram.com/sdhs_stormbot16423/",
+                                            "_blank",
+                                            "noopener,noreferrer",
+                                        )
+                                    }
                                 />
                                 <p style={{ color: "white" }}>#16423 STORM</p>
                             </div>
@@ -210,6 +218,13 @@ function LandingPage() {
                                         src={AsteriaLogo}
                                         alt="32334 Asteria Logo"
                                         className="phone-landing-contributorlogo"
+                                        onClick={() =>
+                                            window.open(
+                                                "https://www.instagram.com/asteria_32334/",
+                                                "_blank",
+                                                "noopener,noreferrer",
+                                            )
+                                        }
                                     />
                                     <p style={{ color: "white" }}>
                                         #32334 ASTERIA
@@ -228,6 +243,13 @@ function LandingPage() {
                                         src={BruteForceLogo}
                                         alt="22941 Brute Force Logo"
                                         className="phone-landing-contributorlogo"
+                                        onClick={() =>
+                                            window.open(
+                                                "https://www.instagram.com/bruteforce.cngm/",
+                                                "_blank",
+                                                "noopener,noreferrer",
+                                            )
+                                        }
                                     />
                                     <p style={{ color: "white" }}>
                                         #22941 BRUTE FORCE
@@ -358,6 +380,13 @@ function LandingPage() {
                                 src={StormLogo}
                                 alt="16423 Storm Logo"
                                 className="desktop-landing-contributorlogo"
+                                onClick={() =>
+                                    window.open(
+                                        "https://www.instagram.com/sdhs_stormbot16423/",
+                                        "_blank",
+                                        "noopener,noreferrer",
+                                    )
+                                }
                             />
                             <p style={{ color: "white" }}>#16423 STORM</p>
                         </div>
@@ -398,6 +427,13 @@ function LandingPage() {
                                     src={AsteriaLogo}
                                     alt="32334 Asteria Logo"
                                     className="desktop-landing-contributorlogo"
+                                    onClick={() =>
+                                        window.open(
+                                            "https://www.instagram.com/asteria_32334/",
+                                            "_blank",
+                                            "noopener,noreferrer",
+                                        )
+                                    }
                                 />
                                 <p style={{ color: "white" }}>#32334 ASTERIA</p>
                             </div>
@@ -414,6 +450,13 @@ function LandingPage() {
                                     src={BruteForceLogo}
                                     alt="22941 Brute Force Logo"
                                     className="desktop-landing-contributorlogo"
+                                    onClick={() =>
+                                        window.open(
+                                            "https://www.instagram.com/bruteforce.cngm/",
+                                            "_blank",
+                                            "noopener,noreferrer",
+                                        )
+                                    }
                                 />
                                 <p style={{ color: "white" }}>
                                     #22941 BRUTE FORCE
