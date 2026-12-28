@@ -103,7 +103,11 @@ function LandingPage() {
                         </button>
                     </div>
                     <p className="phone-landing-herotitle">Scoutmaster</p>
-                    <img src={LogoWhite} className="phone-landing-herologo" />
+                    <img
+                        src={LogoWhite}
+                        alt="Scoutmaster Logo"
+                        className="phone-landing-herologo"
+                    />
                     <div className="centerdiv">
                         {/* Laptop render of dashboard will go here */}
                         <p className="phone-landing-heroslogan">
@@ -164,6 +168,7 @@ function LandingPage() {
                             >
                                 <img
                                     src={StormLogo}
+                                    alt="16423 Storm Logo"
                                     className="phone-landing-contributorlogo"
                                 />
                                 <p style={{ color: "white" }}>#16423 STORM</p>
@@ -203,6 +208,7 @@ function LandingPage() {
                                 >
                                     <img
                                         src={AsteriaLogo}
+                                        alt="32334 Asteria Logo"
                                         className="phone-landing-contributorlogo"
                                     />
                                     <p style={{ color: "white" }}>
@@ -220,6 +226,7 @@ function LandingPage() {
                                 >
                                     <img
                                         src={BruteForceLogo}
+                                        alt="22941 Brute Force Logo"
                                         className="phone-landing-contributorlogo"
                                     />
                                     <p style={{ color: "white" }}>
@@ -349,6 +356,7 @@ function LandingPage() {
                         >
                             <img
                                 src={StormLogo}
+                                alt="16423 Storm Logo"
                                 className="desktop-landing-contributorlogo"
                             />
                             <p style={{ color: "white" }}>#16423 STORM</p>
@@ -388,6 +396,7 @@ function LandingPage() {
                             >
                                 <img
                                     src={AsteriaLogo}
+                                    alt="32334 Asteria Logo"
                                     className="desktop-landing-contributorlogo"
                                 />
                                 <p style={{ color: "white" }}>#32334 ASTERIA</p>
@@ -403,6 +412,7 @@ function LandingPage() {
                             >
                                 <img
                                     src={BruteForceLogo}
+                                    alt="22941 Brute Force Logo"
                                     className="desktop-landing-contributorlogo"
                                 />
                                 <p style={{ color: "white" }}>
