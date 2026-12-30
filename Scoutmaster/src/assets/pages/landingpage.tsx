@@ -469,7 +469,7 @@ function LandingPage() {
             <footer className="desktop-landing-footer">
                 <div>
                     <p>{t("socials")}</p>
-                    <a href="https://www.instagram.com/sdhs_stormbot16423/">
+                    <a href="https://www.instagram.com/ftcscoutmaster">
                         <FaInstagram /> {t("ourinstagram")}
                     </a>
                     <a href="https://www.tiktok.com/@sdhstormbot16423?_r=1&_t=ZS-9AljGz3Uesp">
