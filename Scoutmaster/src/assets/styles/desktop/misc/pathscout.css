@@ -4,11 +4,17 @@
     align-items: center;
     background-color: var(--clr-surface-a10);
     border: 1px solid var(--clr-surface-tonal-a10) !important;
+    border-radius: 10px;
     font-size: 1.2rem;
     width: 30% !important;
     cursor: pointer;
-    height: unset !important;
+    height: 44px !important;
     padding: 10px 0px;
+    transition:
+        transform 0.1s ease,
+        filter 0.1s ease,
+        background-color 0.1s ease,
+        opacity 0.1s ease;
 }
 
 .desktop-dash-prescout-path-nextbutton:not(:disabled):hover {
@@ -16,15 +22,135 @@
 }
 
 .desktop-dash-prescout-path-nextbutton:not(:disabled):active {
-    transform: scale(0.95);
+    transform: scale(0.92);
 }
 
 .desktop-dash-prescout-path-nextbutton:disabled {
     background-color: var(--clr-surface-a10);
+    opacity: 0.5;
     filter: brightness(0.5);
     cursor: not-allowed;
 }
 
 .desktop-dash-prescout-path-colorselected {
     border: 2px solid var(--black) !important;
+}
+
+.desktop-dash-prescout-path-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+}
+
+.desktop-dash-prescout-path-nav > div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 15px;
+    box-sizing: border-box;
+}
+
+.desktop-dash-prescout-path-navcontainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.desktop-dash-prescout-path-navcontainer > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 90%;
+}
+
+.desktop-dash-prescout-path-undo,
+.desktop-dash-prescout-path-clear {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition:
+        transform 0.1s ease,
+        filter 0.1s ease,
+        background-color 0.1s ease;
+}
+
+.desktop-dash-prescout-path-undo:disabled,
+.desktop-dash-prescout-path-clear:disabled,
+.desktop-dash-prescout-path-cancel:disabled,
+.desktop-dash-prescout-path-continue:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.desktop-dash-prescout-path-undo {
+    background-color: var(--clr-surface-a10);
+    color: var(--clr-text);
+    border: 1px solid var(--clr-surface-tonal-a10);
+}
+
+.desktop-dash-prescout-path-clear {
+    background-color: var(--clr-danger-a0);
+    color: white;
+    font-weight: 600;
+    border: 1px solid var(--clr-danger-a0);
+}
+
+.desktop-dash-prescout-path-undo:not(:disabled):hover {
+    filter: brightness(0.92);
+}
+
+.desktop-dash-prescout-path-clear:not(:disabled):hover {
+    background-color: var(--clr-danger-a10);
+}
+
+.desktop-dash-prescout-path-undo:not(:disabled):active,
+.desktop-dash-prescout-path-clear:not(:disabled):active {
+    transform: scale(0.92);
+}
+
+.desktop-dash-prescout-path-cancel {
+    background-color: var(--clr-danger-a0);
+    color: white;
+}
+
+.desktop-dash-prescout-path-continue {
+    background-color: var(--clr-success-a0);
+}
+
+.desktop-dash-prescout-path-cancel,
+.desktop-dash-prescout-path-continue {
+    font-weight: 600;
+    max-height: 5vh;
+    transition:
+        transform 0.1s ease,
+        filter 0.1s ease,
+        background-color 0.1s ease;
+}
+
+.desktop-dash-prescout-path-cancel:not(:disabled):hover {
+    background-color: var(--clr-danger-a10);
+    cursor: pointer;
+}
+
+.desktop-dash-prescout-path-continue:not(:disabled):hover {
+    background-color: var(--clr-success-a10);
+    cursor: pointer;
+}
+
+.desktop-dash-prescout-path-cancel:not(:disabled):active,
+.desktop-dash-prescout-path-continue:not(:disabled):active {
+    transform: scale(0.92);
 }
