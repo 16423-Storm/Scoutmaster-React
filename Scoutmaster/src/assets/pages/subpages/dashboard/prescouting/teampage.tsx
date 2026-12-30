@@ -22,6 +22,8 @@ import fieldImageLight from "../../../../images/biobuzzlight.webp";
 
 import type { Paths, Point } from "../../../../scripts/localstorage";
 
+import { FaUndo, FaTrash } from "react-icons/fa";
+
 export function TeamPage({
     onBack,
     teamNum,
@@ -459,6 +461,24 @@ function RenderQuestion({
                 setPathsOpen(false);
             };
 
+            const handleUndo = () => {
+                if (!paths[pathStage] || paths[pathStage].length === 0) return;
+
+                const newPaths: Paths = paths.map((path) => [...path]);
+
+                newPaths[pathStage].pop();
+
+                setPaths(newPaths);
+            };
+
+            const handleClear = () => {
+                const newPaths: Paths = paths.map((path) => [...path]);
+
+                newPaths[pathStage] = [];
+
+                setPaths(newPaths);
+            };
+
             const isLightMode = useIsLightMode();
 
             return (
@@ -466,65 +486,99 @@ function RenderQuestion({
                     {pathsOpen && (
                         <>
                             <Blocker499 />
-
                             <div
                                 className="desktop-warningpopup"
                                 style={{
                                     height: pathPopupHeight,
-                                    overflowY: "scroll"
+                                    overflowY: "scroll",
                                 }}
                             >
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        gap: "20px",
-                                        width: "90%",
-                                    }}
-                                >
-                                    <button
-                                        onClick={() => {
-                                            if (pathStage > 0) {
-                                                setPathStage(
-                                                    (prev) => prev - 1,
-                                                );
-                                            }
-                                        }}
-                                        disabled={pathStage === 0}
-                                        className="desktop-dash-prescout-path-nextbutton"
-                                    >
-                                        ←
-                                    </button>
+                                <div className="desktop-dash-prescout-path-nav">
+                                    <div>
+                                        <button
+                                            className="desktop-dash-prescout-path-cancel"
+                                            style={{
+                                                padding: isDesktop
+                                                    ? "10px 0px"
+                                                    : "8px 0px",
+                                                width: pathButtonWidth,
+                                                fontSize: pathButtonFontSize,
+                                                borderRadius: "10px",
+                                                border: "none",
+                                                boxShadow:
+                                                    "0 6px 18px rgba(0, 0, 0, 0.25)",
+                                            }}
+                                            disabled={paths.length <= 1}
+                                            onClick={handleDeletePath}
+                                        >
+                                            {t("deletepath")}
+                                        </button>
+                                        <button
+                                            className="desktop-dash-prescout-path-continue"
+                                            style={{
+                                                padding: isDesktop
+                                                    ? "10px 0px"
+                                                    : "8px 0px",
+                                                width: pathButtonWidth,
+                                                fontSize: pathButtonFontSize,
+                                                borderRadius: "10px",
+                                                border: "none",
+                                                boxShadow:
+                                                    "0 6px 18px rgba(0, 0, 0, 0.25)",
+                                            }}
+                                            onClick={handleAddPath}
+                                            disabled={paths.length >= 3}
+                                        >
+                                            {t("addnewpath")}
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <button
+                                            onClick={() => {
+                                                if (pathStage > 0) {
+                                                    setPathStage(
+                                                        (prev) => prev - 1,
+                                                    );
+                                                }
+                                            }}
+                                            disabled={pathStage === 0}
+                                            className="desktop-dash-prescout-path-nextbutton"
+                                        >
+                                            ←
+                                        </button>
 
-                                    <p
-                                        style={{
-                                            margin: 0,
-                                            fontSize: isDesktop
-                                                ? "1.2rem"
-                                                : "1rem",
-                                        }}
-                                    >
-                                        {t("path", {
-                                            num: (pathStage + 1) / paths.length,
-                                        })}
-                                    </p>
+                                        <p
+                                            style={{
+                                                margin: 0,
+                                                fontSize: isDesktop
+                                                    ? "1.2rem"
+                                                    : "1rem",
+                                            }}
+                                        >
+                                            {t("path", {
+                                                num: pathStage + 1,
+                                            })}
+                                        </p>
 
-                                    <button
-                                        onClick={() => {
-                                            if (pathStage < paths.length - 1) {
-                                                setPathStage(
-                                                    (prev) => prev + 1,
-                                                );
+                                        <button
+                                            onClick={() => {
+                                                if (
+                                                    pathStage <
+                                                    paths.length - 1
+                                                ) {
+                                                    setPathStage(
+                                                        (prev) => prev + 1,
+                                                    );
+                                                }
+                                            }}
+                                            disabled={
+                                                pathStage === paths.length - 1
                                             }
-                                        }}
-                                        disabled={
-                                            pathStage === paths.length - 1
-                                        }
-                                        className="desktop-dash-prescout-path-nextbutton"
-                                    >
-                                        →
-                                    </button>
+                                            className="desktop-dash-prescout-path-nextbutton"
+                                        >
+                                            →
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div
@@ -677,61 +731,33 @@ function RenderQuestion({
                                     ))}
                                 </div>
 
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        flexDirection: "row",
-                                        gap: "8px",
-                                        margin: "8px 0",
-                                        flexWrap: "wrap",
-                                        width: "90%",
-                                    }}
-                                >
-                                    {paths.length > 1 && (
+                                <div className="desktop-dash-prescout-path-navcontainer">
+                                    <div>
                                         <button
-                                            className="desktop-warningpopup-cancel"
-                                            style={{
-                                                padding: isDesktop
-                                                    ? "10px 0px"
-                                                    : "8px 0px",
-                                                width: pathButtonWidth,
-                                                fontSize: pathButtonFontSize,
-                                                borderRadius: "10px",
-                                                border: "none",
-                                                boxShadow:
-                                                    "0 6px 18px rgba(0, 0, 0, 0.25)",
-                                            }}
-                                            onClick={handleDeletePath}
+                                            className="desktop-dash-prescout-path-undo"
+                                            onClick={handleUndo}
+                                            disabled={
+                                                paths[pathStage].length === 0
+                                            }
                                         >
-                                            {t("deletepath")}
+                                            <FaUndo />
+                                            Undo
                                         </button>
-                                    )}
-                                    {paths.length < 3 && (
                                         <button
-                                            className="desktop-warningpopup-continue"
-                                            style={{
-                                                padding: isDesktop
-                                                    ? "10px 0px"
-                                                    : "8px 0px",
-                                                width: pathButtonWidth,
-                                                fontSize: pathButtonFontSize,
-                                                borderRadius: "10px",
-                                                border: "none",
-                                                boxShadow:
-                                                    "0 6px 18px rgba(0, 0, 0, 0.25)",
-                                            }}
-                                            onClick={handleAddPath}
-                                            disabled={paths.length >= 3}
+                                            className="desktop-dash-prescout-path-clear"
+                                            onClick={handleClear}
+                                            disabled={
+                                                paths[pathStage].length === 0
+                                            }
                                         >
-                                            {t("addnewpath")}
+                                            <FaTrash />
+                                            Clear
                                         </button>
-                                    )}
+                                    </div>
                                 </div>
 
                                 <button
-                                    className="desktop-warningpopup-cancel"
+                                    className="desktop-dash-prescout-path-cancel"
                                     style={{
                                         padding: isDesktop
                                             ? "10px 0px"
@@ -1171,6 +1197,7 @@ function RenderQuestion({
                 }
 
                 const currentPath = newPaths[pathStage];
+                if (currentPath.length >= 1000) return;
 
                 const newPoint: Point =
                     currentPath.length === 0 ? [x, y] : [x, y, selectedColor];
@@ -1207,6 +1234,24 @@ function RenderQuestion({
                 setPathsOpen(false);
             };
 
+            const handleUndo = () => {
+                if (!paths[pathStage] || paths[pathStage].length === 0) return;
+
+                const newPaths: Paths = paths.map((path) => [...path]);
+
+                newPaths[pathStage].pop();
+
+                setPaths(newPaths);
+            };
+
+            const handleClear = () => {
+                const newPaths: Paths = paths.map((path) => [...path]);
+
+                newPaths[pathStage] = [];
+
+                setPaths(newPaths);
+            };
+
             const isLightMode = useIsLightMode();
 
             return (
@@ -1230,6 +1275,52 @@ function RenderQuestion({
                                     padding: "15px 10px",
                                 }}
                             >
+                                <div
+                                    style={{
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        gap: "10px",
+                                        width: "100%",
+                                        marginBottom: "12px",
+                                        flexShrink: 0,
+                                    }}
+                                >
+                                    <button
+                                        className="desktop-dash-prescout-path-cancel"
+                                        style={{
+                                            padding: "9px 0px",
+                                            width: "45%",
+                                            fontSize: "1rem",
+                                            borderRadius: "10px",
+                                            border: "none",
+                                            boxShadow:
+                                                "0 6px 18px rgba(0, 0, 0, 0.25)",
+                                        }}
+                                        disabled={paths.length <= 1}
+                                        onClick={handleDeletePath}
+                                    >
+                                        {t("deletepath")}
+                                    </button>
+
+                                    <button
+                                        className="desktop-dash-prescout-path-continue"
+                                        style={{
+                                            padding: "9px 0px",
+                                            width: "45%",
+                                            fontSize: "1rem",
+                                            borderRadius: "10px",
+                                            border: "none",
+                                            boxShadow:
+                                                "0 6px 18px rgba(0, 0, 0, 0.25)",
+                                        }}
+                                        onClick={handleAddPath}
+                                        disabled={paths.length >= 3}
+                                    >
+                                        {t("addnewpath")}
+                                    </button>
+                                </div>
+
                                 <div
                                     style={{
                                         display: "flex",
@@ -1262,7 +1353,7 @@ function RenderQuestion({
                                         }}
                                     >
                                         {t("path", {
-                                            num: (pathStage + 1) / paths.length,
+                                            num: pathStage + 1,
                                         })}
                                     </p>
 
@@ -1407,6 +1498,11 @@ function RenderQuestion({
                                             onClick={() =>
                                                 setSelectedColor(key)
                                             }
+                                            className={
+                                                selectedColor === key
+                                                    ? "desktop-dash-prescout-path-colorselected"
+                                                    : "desktop-dash-prescout-path-colorunselected"
+                                            }
                                             style={{
                                                 width: "27px",
                                                 height: "27px",
@@ -1423,49 +1519,34 @@ function RenderQuestion({
                                     ))}
                                 </div>
 
-                                {paths.length < 3 && (
-                                    <button
-                                        className="desktop-warningpopup-continue"
-                                        style={{
-                                            padding: "9px 0px",
-                                            width: "85%",
-                                            fontSize: "1rem",
-                                            borderRadius: "10px",
-                                            border: "none",
-                                            boxShadow:
-                                                "0 6px 18px rgba(0, 0, 0, 0.25)",
-                                            marginBottom: "8px",
-                                            flexShrink: 0,
-                                        }}
-                                        onClick={handleAddPath}
-                                        disabled={paths.length >= 3}
-                                    >
-                                        {t("addnewpath")}
-                                    </button>
-                                )}
+                                <div className="desktop-dash-prescout-path-navcontainer">
+                                    <div>
+                                        <button
+                                            className="desktop-dash-prescout-path-undo"
+                                            onClick={handleUndo}
+                                            disabled={
+                                                paths[pathStage].length === 0
+                                            }
+                                        >
+                                            <FaUndo />
+                                            Undo
+                                        </button>
 
-                                {paths.length > 1 && (
-                                    <button
-                                        className="desktop-warningpopup-cancel"
-                                        style={{
-                                            padding: "9px 0px",
-                                            width: "85%",
-                                            fontSize: "1rem",
-                                            borderRadius: "10px",
-                                            border: "none",
-                                            boxShadow:
-                                                "0 6px 18px rgba(0, 0, 0, 0.25)",
-                                            marginBottom: "8px",
-                                            flexShrink: 0,
-                                        }}
-                                        onClick={handleDeletePath}
-                                    >
-                                        {t("deletepath")}
-                                    </button>
-                                )}
+                                        <button
+                                            className="desktop-dash-prescout-path-clear"
+                                            onClick={handleClear}
+                                            disabled={
+                                                paths[pathStage].length === 0
+                                            }
+                                        >
+                                            <FaTrash />
+                                            Clear
+                                        </button>
+                                    </div>
+                                </div>
 
                                 <button
-                                    className="desktop-warningpopup-cancel"
+                                    className="desktop-dash-prescout-path-cancel"
                                     style={{
                                         padding: "9px 0px",
                                         width: "85%",
@@ -1474,6 +1555,7 @@ function RenderQuestion({
                                         border: "none",
                                         boxShadow:
                                             "0 6px 18px rgba(0, 0, 0, 0.25)",
+                                        marginTop: "8px",
                                         flexShrink: 0,
                                     }}
                                     onClick={handleExit}
