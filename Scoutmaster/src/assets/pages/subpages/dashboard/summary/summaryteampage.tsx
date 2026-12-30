@@ -3,6 +3,7 @@ import {
     useScreenType,
 } from "../../../../scripts/multipageutils";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 
 import { FaRegStar, FaMountain } from "react-icons/fa";
 import { BsAlignMiddle } from "react-icons/bs";
@@ -14,6 +15,8 @@ import {
     useSections,
     useTeams,
     type Question,
+    type Paths,
+    type Point,
 } from "../../../../scripts/localstorage";
 
 import {
@@ -603,7 +606,7 @@ function RenderQuestionAnswer({
 }: {
     question: Question;
     questionId: string;
-    data?: string | number | boolean | string[] | number[] | boolean[];
+    data?: string | number | boolean | string[] | number[] | boolean[] | Paths;
 }) {
     const { t } = useTranslation();
 
@@ -619,6 +622,32 @@ function RenderQuestionAnswer({
     }
 
     const isLightMode = useIsLightMode();
+    const [paths] = useState<Paths>(() => {
+        if (!Array.isArray(data)) return [[]];
+
+        return (data as Paths).map((path) =>
+            path.map((point) => [...point] as Point),
+        );
+    });
+
+    const getColor = (color?: string) => {
+        switch (color) {
+            case "r":
+                return "red";
+            case "g":
+                return "green";
+            case "b":
+                return "blue";
+            case "y":
+                return "yellow";
+            case "p":
+                return "purple";
+            case "o":
+                return "orange";
+            default:
+                return "black";
+        }
+    };
 
     switch (question.type) {
         case "ln":
@@ -754,105 +783,114 @@ function RenderQuestionAnswer({
 
         case "a": {
             return (
-                <>
                 <div
                     style={{
-                        width: "min(85vw, 380px)",
-                        height: "min(85vw, 380px)",
-                        aspectRatio: "1 / 1",
-                        position: "relative",
-                        margin: "12px auto",
-                        flexShrink: 0,
+                        display: "flex",
+                        flexDirection:
+                            screenType === "phone" ? "column" : "row",
+                        justifyContent: "center",
+                        alignItems:
+                            screenType === "phone" ? "center" : "flex-start",
+                        gap: "12px",
+                        flexWrap: "wrap",
+                        width: "100%",
                     }}
                 >
-                    <img
-                        src={
-                            isLightMode == true
-                                ? fieldImageLight
-                                : fieldImageDark
-                        }
-                        alt=""
-                        style={{
-                            position: "absolute",
-                            inset: 0,
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "fill",
-                            pointerEvents: "none",
-                            userSelect: "none",
-                        }}
-                    />
+                    {paths.map((path, pathIndex) => (
+                        <div
+                            key={pathIndex}
+                            style={{
+                                width: `min(85vw, 95%)`,
+                                minWidth:
+                                    paths.length > 1 ? "140px" : undefined,
+                                aspectRatio: "1 / 1",
+                                position: "relative",
+                                flex: paths.length > 1 ? "1 1 0" : "none",
+                                maxWidth: "380px",
+                            }}
+                        >
+                            <img
+                                src={
+                                    isLightMode
+                                        ? fieldImageLight
+                                        : fieldImageDark
+                                }
+                                alt=""
+                                style={{
+                                    position: "absolute",
+                                    inset: 0,
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "fill",
+                                    pointerEvents: "none",
+                                    userSelect: "none",
+                                }}
+                            />
 
-                    <svg
-                        viewBox="0 0 600 600"
-                        preserveAspectRatio="xMidYMid meet"
-                        width="100%"
-                        height="100%"
-                        style={{
-                            position: "absolute",
-                            inset: 0,
-                            display: "block",
-                            width: "100%",
-                            height: "100%",
-                            cursor: "crosshair",
-                            touchAction: "none",
-                        }}
-                    >
-                        {paths[pathStage]?.length > 0 && (
-                            <>
-                                {paths[pathStage]
-                                    .slice(1)
-                                    .map(
-                                        (
-                                            [x, y, color],
-                                            pointIndex,
-                                        ) => {
-                                            const [
-                                                prevX,
-                                                prevY,
-                                            ] =
-                                                paths[
-                                                    pathStage
-                                                ][pointIndex];
+                            <svg
+                                viewBox="0 0 600 600"
+                                preserveAspectRatio="xMidYMid meet"
+                                width="100%"
+                                height="100%"
+                                style={{
+                                    position: "absolute",
+                                    inset: 0,
+                                    display: "block",
+                                }}
+                            >
+                                {path.length > 0 && (
+                                    <>
+                                        {path
+                                            .slice(1)
+                                            .map(
+                                                ([x, y, color], pointIndex) => {
+                                                    const [prevX, prevY] =
+                                                        path[pointIndex];
 
-                                            return (
-                                                <line
-                                                    key={`line-${pointIndex}`}
-                                                    x1={prevX}
-                                                    y1={prevY}
-                                                    x2={x}
-                                                    y2={y}
-                                                    stroke={getColor(
-                                                        color,
-                                                    )}
-                                                    strokeWidth={
-                                                        4
-                                                    }
-                                                    strokeLinecap="round"
-                                                />
-                                            );
-                                        },
-                                    )}
+                                                    return (
+                                                        <line
+                                                            key={`line-${pointIndex}`}
+                                                            x1={prevX}
+                                                            y1={prevY}
+                                                            x2={x}
+                                                            y2={y}
+                                                            stroke={getColor(
+                                                                color,
+                                                            )}
+                                                            strokeWidth={4}
+                                                            strokeLinecap="round"
+                                                        />
+                                                    );
+                                                },
+                                            )}
 
-                                {paths[pathStage].map(
-                                    ([x, y], pointIndex) => (
-                                        <circle
-                                            key={`point-${pointIndex}`}
-                                            cx={x}
-                                            cy={y}
-                                            r={6}
-                                            fill="white"
-                                            stroke="black"
-                                            strokeWidth={2}
-                                        />
-                                    ),
+                                        {path.map(([x, y], pointIndex) => (
+                                            <circle
+                                                key={`point-${pointIndex}`}
+                                                cx={x}
+                                                cy={y}
+                                                r={6}
+                                                fill="white"
+                                                stroke="black"
+                                                strokeWidth={2}
+                                            />
+                                        ))}
+                                    </>
                                 )}
-                            </>
-                        )}
-                    </svg>
+                            </svg>
+
+                            <p
+                                style={{
+                                    textAlign: "center",
+                                    margin: "4px 0",
+                                }}
+                            >
+                                {t("path", { num: pathIndex + 1 })}
+                            </p>
+                        </div>
+                    ))}
                 </div>
-                </>
-            )
+            );
         }
 
         default:
