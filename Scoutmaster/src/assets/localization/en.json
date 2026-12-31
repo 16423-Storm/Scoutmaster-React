@@ -7,10 +7,8 @@
     "point2": "Organize all scouting data in one easy place",
     "point3": "Compete stronger at knockouts",
     "slogan": "The best way to scout.",
-
     "landingtitle1": "What is Scoutmaster?",
     "landingbody1": "Scoutmaster is a First Tech Challenge scouting tool that will revolutionize how your team scouts.",
-
     "emailwithcolon": "Email:",
     "passwordwithcolon": "Password:",
     "oldpasswordwithcolon": "Old Password:",
@@ -26,26 +24,22 @@
     "bysigningupyouagree": "By creating a Scoutmaster account, you agree to the",
     "privacypolicylowercase": "privacy policy",
     "donthaveaccount": "Don't have an account?",
-
     "invalid_credentials": "Invalid username and/or password",
     "email_not_confirmed": "Please verify email first before logging in",
     "over_request_rate_limit": "You have made too many requests, please wait a few moments before trying again",
     "other_error": "You have hit an unknown error",
     "supabase_down_error": "We're having trouble connecting you right now, please try again in a few moments.",
-
     "createnewgroup": "Create New Group",
     "joinexistinggroup": "Join Existing Group",
     "joingroup": "Join Group",
     "groupid": "Group ID",
     "groupidfindhelp": "Ask your group's admin for this ID, it can be found in the group management tab inside of settings",
-
     "home": "Home",
     "prescouting": "Prescout",
     "matchscouting": "Match Scout",
     "summary": "Summary",
     "competition": "Competition",
     "settings": "Settings",
-
     "general": "General",
     "account": "Account",
     "groupmanagement": "Group Management",
@@ -68,7 +62,6 @@
     "maxmemberserror": "Max members reached, kick out or uninvite members to invite more",
     "duplicateinvite": "Duplicate invite",
     "loadinggroupdata": "Loading Group Data",
-
     "warning!": "Warning!",
     "customwarning": "If you switch this competition to custom, it will keep all existing data, but it will no longer get new info from the FTC API, this CANNOT be reverted.",
     "compwarning": "If you switch to this competition, all existing scouting data will be deleted!",
@@ -81,7 +74,6 @@
     "customnotice": "If you want to scout a custom competition, type \"CUSTOM\", you can also switch the current competition to a custom one.",
     "listofteams": "List of Teams:",
     "addteam": "Add Team",
-
     "cancel": "Cancel",
     "continue": "Continue",
     "compsuccess": "Successfully switched competition!",
@@ -104,37 +96,29 @@
     "ratelimited": "Your request for {{content}} has been rate limited. Please wait before making more requests",
     "teamlimitreached": "You have reached the limit of 500 teams",
     "matchlimitreached": "You have reached the limit of 750 matches",
-
     "messageTypes": {
         "compCodeChange": "Changing Competition Code",
         "custom": "Custom Action",
-
         "addTeam": "Adding Team",
         "addTeams": "Adding Teams",
         "deleteTeam": "Deleting Team",
-
         "addMatch": "Adding Match",
         "addMatches": "Adding Matches",
         "updateScore": "Updating Score",
         "deleteMatch": "Deleting Match",
-
         "addSection": "Adding Section",
         "deleteSection": "Deleting Section",
         "updateSection": "Updating Section",
         "updateSectionIndexes": "Moving Sections",
-
         "addQuestion": "Adding Question",
         "deleteQuestion": "Deleting Question",
         "updateQuestion": "Updating Question",
         "moveQuestion": "Moving Question",
-
         "updateSummary": "Updating Summary",
-
         "addInvite": "Adding Invite",
         "deleteInvite": "Deleting Invite",
         "deleteMember": "Removing Member"
     },
-
     "totalmatches": "Total Matches: {{num}}",
     "match": "Match",
     "red1": "Red 1",
@@ -156,7 +140,6 @@
     "exampleteamnumber3": "e.g. 16422",
     "exampleteamnumber4": "e.g. 16423",
     "exampleteamname": "e.g. Storm",
-
     "nothingtoseehere": "Nothing to see here...",
     "questionadded": "Question successfully added",
     "questiondeleted": "Question successfully deleted",
@@ -187,7 +170,6 @@
     "slider": "Slider",
     "starsnocolon": "Stars",
     "singlechoice": "Single Choice",
-
     "fullyscouted": "Fully Scouted:",
     "partiallyscouted": "Partially Scouted:",
     "notscouted": "Not Scouted:",
@@ -195,11 +177,9 @@
     "+addquestion": "+ Add Question",
     "questions": "Questions:",
     "nooptions": "No options available",
-
     "maxchoices": "Cannot have more than 10 choices",
     "maxquestions": "Cannot have more than 30 questions",
     "maxsections": "Cannot have more than 10 sections",
-
     "highestaverage": "Highest Average",
     "highestmedian": "Highest Median",
     "highestpeak": "Highest Peak",
@@ -220,7 +200,6 @@
     "lastplacenopicks": "😢 No teams below to pick...",
     "back": "Back",
     "noanswer": "Question not answered yet",
-
     "totalpoints": "Total Points",
     "autonomouspoints": "Autonomous Points",
     "teleoppoints": "TeleOp Points",
@@ -242,22 +221,18 @@
     "tipswithcolon": "Tips:",
     "auto": "Auto",
     "teleop": "TeleOp",
-
     "/400s": "{{num}}/400",
     "/100s": "{{num}}/100",
     "/90s": "{{num}}/90",
     "/80s": "{{num}}/80",
     "/50s": "{{num}}/50",
-
     "morefieldsrequired": "More fields required, press edit (pencil), to finish",
-
     "path": "Path {{num}}",
     "color": "Color:",
     "addnewpath": "Add New Path",
     "deletepath": "Delete Path",
     "exit": "Exit",
     "paths": "Paths",
-
     "dangerzone": "Danger Zone",
     "leavegroup": "Leave Group:",
     "deleteaccount": "Delete Account:",
@@ -269,19 +244,15 @@
     "changepasswordwithcolon": "Change Password:",
     "logout": "Log Out",
     "logoutwithcolon": "Log Out:",
-
     "errorjoininggroup": "Error joining group",
     "creatinggroup": "Creating Group",
-
     "pagenotfound": "Page Not Found",
     "pagenotfounddesc": "The page you are looking for is not available or does not exist.",
     "gobackhome": "Go back to home",
-
     "signupsuccess": "Successfully signed up!",
     "checkemail": "Check your email for a link to verify your account.",
     "agreeToTos": "Do you agree to our <tos>Terms of Service</tos>?",
     "agreeToPrivacy": "Do you agree to our <privacy>Privacy Policy</privacy>?",
-
     "tos": "Terms of Service",
     "privacypolicy": "Privacy Policy",
     "resources": "RESOURCES",
@@ -290,7 +261,6 @@
     "ourtiktok": "Our TikTok",
     "ourinstagram": "Our Instagram",
     "socials": "SOCIALS",
-
     "privacy": {
         "effective": "Effective October 25, 2026",
         "learnhowscoutmasterhandles": "Learn how Scoutmaster handles account information and scouting records.",
@@ -352,7 +322,6 @@
         "p14": "If you have questions about this Privacy Policy, the information Scoutmaster handles, or a privacy request, contact us at:",
         "p14/2": "Email:"
     },
-
     "terms": {
         "description": "The rules and conditions for using Scoutmaster.",
         "t1": "1. Acceptance of Terms",
@@ -412,9 +381,11 @@
         "p16/2": "Email:",
         "p16/3": "This is a placeholder email address. Replace it with a working contact address before launch."
     },
-
     "contributors": "Contributors",
     "contributorthankyou": "Scoutmaster would not be possible without the amazing teams that have contributed to it!",
     "founders": "Founders",
-    "localization": "Localization"
+    "localization": "Localization",
+    "admin": "Admin",
+    "addadminwarning": "{{email}} will get full admin control of your group, are you sure you want to continue?",
+    "removeadminwarning": "{{email}} will lose admin access, are you sure you want to continue?"
 }

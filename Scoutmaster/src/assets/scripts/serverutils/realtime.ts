@@ -176,6 +176,7 @@ export async function connectToSession(): Promise<WebSocket | null> {
             if (message?.type === "setAdmin") {
                 setAdmin(message.content.id, message.content.isAdmin, false);
             }
+            
             if (message?.type === "addTeam") {
                 addTeam(
                     message.content.num,

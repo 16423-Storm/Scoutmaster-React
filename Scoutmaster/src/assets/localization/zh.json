@@ -7,10 +7,8 @@
     "point2": "将所有侦察数据轻松汇集在一处",
     "point3": "在淘汰赛中展现更强实力",
     "slogan": "最好的侦察方式。",
-
     "landingtitle1": "Scoutmaster 是什么？",
     "landingbody1": "Scoutmaster 是一款 FIRST Tech Challenge 侦察工具，它将彻底改变你所在队伍的侦察方式。",
-
     "emailwithcolon": "邮箱：",
     "passwordwithcolon": "密码：",
     "oldpasswordwithcolon": "旧密码：",
@@ -26,26 +24,22 @@
     "bysigningupyouagree": "创建 Scoutmaster 账号即表示你同意我们的",
     "privacypolicylowercase": "隐私政策",
     "donthaveaccount": "还没有账号？",
-
     "invalid_credentials": "用户名 和/或 密码无效",
     "email_not_confirmed": "请先验证邮箱，然后再登录",
     "over_request_rate_limit": "你的请求次数过多，请稍等片刻后再试",
     "other_error": "发生了未知错误",
     "supabase_down_error": "我们暂时无法建立连接，请稍后重试。",
-
     "createnewgroup": "创建新小组",
     "joinexistinggroup": "加入已有小组",
     "joingroup": "加入小组",
     "groupid": "小组 ID",
     "groupidfindhelp": "请向你所在小组的管理员询问此 ID，它可以在“设置”中的“小组管理”标签页里找到",
-
     "home": "首页",
     "prescouting": "预侦察",
     "matchscouting": "比赛侦察",
     "summary": "汇总",
     "competition": "赛事",
     "settings": "设置",
-
     "general": "通用",
     "account": "账号",
     "groupmanagement": "小组管理",
@@ -68,7 +62,6 @@
     "maxmemberserror": "成员人数已达上限，请移出成员或撤销邀请后再邀请新成员",
     "duplicateinvite": "该成员已被邀请",
     "loadinggroupdata": "正在加载小组数据",
-
     "warning!": "警告！",
     "customwarning": "如果将当前赛事切换为自定义赛事，所有现有数据都会保留，但不再从 FTC API 获取新信息。此操作无法撤销。",
     "compwarning": "如果切换到该赛事，所有现有侦察数据都将被删除！",
@@ -81,7 +74,6 @@
     "customnotice": "如果要侦察自定义赛事，请输入“CUSTOM”；你也可以将当前赛事切换为自定义赛事。",
     "listofteams": "队伍列表：",
     "addteam": "添加队伍",
-
     "cancel": "取消",
     "continue": "继续",
     "compsuccess": "已成功切换赛事！",
@@ -104,37 +96,29 @@
     "ratelimited": "你的“{{content}}”请求已被限流，请稍后再试。",
     "teamlimitreached": "队伍数量已达上限（500 支）",
     "matchlimitreached": "比赛数量已达上限（750 场）",
-
     "messageTypes": {
         "compCodeChange": "切换赛事代码",
         "custom": "自定义操作",
-
         "addTeam": "添加队伍",
         "addTeams": "批量添加队伍",
         "deleteTeam": "删除队伍",
-
         "addMatch": "添加比赛",
         "addMatches": "批量添加比赛",
         "updateScore": "更新比分",
         "deleteMatch": "删除比赛",
-
         "addSection": "添加分区",
         "deleteSection": "删除分区",
         "updateSection": "更新分区",
         "updateSectionIndexes": "调整分区顺序",
-
         "addQuestion": "添加问题",
         "deleteQuestion": "删除问题",
         "updateQuestion": "更新问题",
         "moveQuestion": "移动问题",
-
         "updateSummary": "更新汇总",
-
         "addInvite": "发送邀请",
         "deleteInvite": "删除邀请",
         "deleteMember": "移除成员"
     },
-
     "totalmatches": "比赛总数：{{num}}",
     "match": "比赛",
     "red1": "红方 1 号",
@@ -156,7 +140,6 @@
     "exampleteamnumber3": "例如：16422",
     "exampleteamnumber4": "例如：16423",
     "exampleteamname": "例如：Storm",
-
     "nothingtoseehere": "这里没有什么可展示的……",
     "questionadded": "问题添加成功",
     "questiondeleted": "问题删除成功",
@@ -187,7 +170,6 @@
     "slider": "滑块",
     "starsnocolon": "星级",
     "singlechoice": "单选",
-
     "fullyscouted": "已完整侦察：",
     "partiallyscouted": "已部分侦察：",
     "notscouted": "未侦察：",
@@ -195,11 +177,9 @@
     "+addquestion": "+ 添加问题",
     "questions": "问题：",
     "nooptions": "暂无选项",
-
     "maxchoices": "选项不能超过 10 个",
     "maxquestions": "问题不能超过 30 个",
     "maxsections": "分区不能超过 10 个",
-
     "highestaverage": "最高平均分",
     "highestmedian": "最高中位分",
     "highestpeak": "最高峰值",
@@ -220,7 +200,6 @@
     "lastplacenopicks": "😢 你排在最后，没有可选的队伍……",
     "back": "返回",
     "noanswer": "该问题尚未回答",
-
     "totalpoints": "总分",
     "autonomouspoints": "自动阶段得分",
     "teleoppoints": "手动阶段得分",
@@ -242,22 +221,18 @@
     "tipswithcolon": "蜂巢翻转次数：",
     "auto": "自动阶段",
     "teleop": "手动阶段",
-
     "/400s": "{{num}}/400",
     "/100s": "{{num}}/100",
     "/90s": "{{num}}/90",
     "/80s": "{{num}}/80",
     "/50s": "{{num}}/50",
-
     "morefieldsrequired": "还有字段需要填写，请点击编辑（铅笔图标）完成",
-
     "path": "路径 {{num}}",
     "color": "颜色：",
     "addnewpath": "添加新路径",
     "deletepath": "删除路径",
     "exit": "退出",
     "paths": "路径",
-
     "dangerzone": "危险区域",
     "leavegroup": "退出小组：",
     "deleteaccount": "删除账号：",
@@ -269,19 +244,15 @@
     "changepasswordwithcolon": "修改密码：",
     "logout": "退出登录",
     "logoutwithcolon": "退出登录：",
-
     "errorjoininggroup": "加入小组时出错",
     "creatinggroup": "正在创建小组",
-
     "pagenotfound": "找不到页面",
     "pagenotfounddesc": "你要查找的页面不可用或不存在。",
     "gobackhome": "返回首页",
-
     "signupsuccess": "注册成功！",
     "checkemail": "请查收邮件，点击其中的链接来验证账号。",
     "agreeToTos": "你是否同意我们的<tos>服务条款</tos>？",
     "agreeToPrivacy": "你是否同意我们的<privacy>隐私政策</privacy>？",
-
     "tos": "服务条款",
     "privacypolicy": "隐私政策",
     "resources": "资源",
@@ -290,7 +261,6 @@
     "ourtiktok": "我们的 TikTok",
     "ourinstagram": "我们的 Instagram",
     "socials": "社交媒体",
-
     "privacy": {
         "effective": "生效日期：2026 年 10 月 25 日",
         "learnhowscoutmasterhandles": "了解 Scoutmaster 如何处理账号信息和侦察记录。",
@@ -352,7 +322,6 @@
         "p14": "如果你对本隐私政策、Scoutmaster 处理的信息有疑问，或希望提出隐私请求，请通过以下方式联系我们：",
         "p14/2": "邮箱："
     },
-
     "terms": {
         "description": "使用 Scoutmaster 的规则和条件。",
         "t1": "1. 接受条款",
@@ -412,9 +381,11 @@
         "p16/2": "邮箱：",
         "p16/3": "这是一个占位邮箱地址。上线前请将其替换为可用的联系邮箱。"
     },
-
     "contributors": "贡献者",
     "contributorthankyou": "Scoutmaster 的诞生离不开所有为其做出贡献的优秀队伍！",
     "founders": "创始人",
-    "localization": "本地化"
+    "localization": "本地化",
+    "admin": "管理员",
+    "addadminwarning": "{{email}} 将获得小组的完整管理员权限，确定要继续吗？",
+    "removeadminwarning": "{{email}} 将失去管理员权限，确定要继续吗？"
 }

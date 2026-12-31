@@ -304,3 +304,19 @@
     background-color: var(--clr-surface-a20);
     transform: scale(0.95);
 }
+
+.dash-settings-membertable
+    > div:not(.nav-language-dropdown)
+    > label.dash-settings-admintoggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: inherit;
+    transform: none;
+}
+
+.dash-settings-admintoggle input:disabled {
+    cursor: not-allowed;
+}

@@ -7,7 +7,6 @@
     "point2": "Organiza todos tus datos de scouting en un solo lugar",
     "point3": "Compite más fuerte en las eliminatorias",
     "slogan": "La mejor forma de hacer scouting.",
-
     "landingtitle1": "Qué es Scoutmaster?",
     "landingbody1": "Scoutmaster es una herramienta de scouting para FIRST Tech Challenge que revolucionará la forma en que tu equipo realiza el scouting.",
     "emailwithcolon": "Correo electrónico:",
@@ -25,26 +24,22 @@
     "bysigningupyouagree": "Al crear una cuenta de Scoutmaster, aceptas nuestra",
     "privacypolicylowercase": "política de privacidad",
     "donthaveaccount": "¿No tienes una cuenta?",
-
     "invalid_credentials": "Usuario y/o contraseña no valido",
     "email_not_confirmed": "Por favor, verifica el email antes de iniciar sesión",
     "over_request_rate_limit": "Has realizado demasiadas solicitudes. Espera unos momentos antes de volver a intentarlo.",
     "other_error": "Se ha producido un error desconocido.",
     "supabase_down_error": "Estamos teniendo problemas para conectarnos en este momento. Inténtalo de nuevo dentro de unos momentos.",
-
     "createnewgroup": "Crear un nuevo grupo",
     "joinexistinggroup": "Unirse a un grupo existente",
     "joingroup": "Unirse al grupo",
     "groupid": "ID del grupo",
     "groupidfindhelp": "Pídele este ID al administrador de tu grupo. Puedes encontrarlo en la pestaña de gestión de grupos, dentro de los ajustes.",
-
     "home": "Inicio",
     "prescouting": "Scouting previo",
     "matchscouting": "Scouting de partido",
     "summary": "Resumen",
     "competition": "Competición",
     "settings": "Configuración",
-
     "general": "General",
     "account": "Cuenta",
     "groupmanagement": "Gestión de grupos",
@@ -67,7 +62,6 @@
     "maxmemberserror": "Se ha alcanzado el número máximo de miembros. Expulsa a algún miembro o cancela alguna invitación para poder invitar a más personas.",
     "duplicateinvite": "Invitación duplicada",
     "loadinggroupdata": "Cargando datos del grupo",
-
     "warning!": "¡Advertencia!",
     "customwarning": "Si cambias esta competición a personalizada, se conservarán todos los datos existentes, pero dejará de recibir nueva información de la API de FTC. Esta acción NO SE PUEDE deshacer.",
     "compwarning": "Si cambias a esta competición, ¡se eliminarán todos los datos de scouting existentes!",
@@ -80,7 +74,6 @@
     "customnotice": "Si quieres hacer scouting en una competición personalizada, escribe \"CUSTOM\". También puedes cambiar la competición actual a una personalizada.",
     "listofteams": "Lista de equipos:",
     "addteam": "Añadir equipo",
-
     "cancel": "Cancelar",
     "continue": "Continuar",
     "compsuccess": "¡Competición cambiada correctamente!",
@@ -103,37 +96,29 @@
     "ratelimited": "Tu solicitud de {{content}} ha superado el límite. Espera antes de realizar más solicitudes",
     "teamlimitreached": "Has alcanzado el límite de 500 equipos",
     "matchlimitreached": "Has alcanzado el límite de 750 partidos",
-
     "messageTypes": {
         "compCodeChange": "Cambiando código de competición",
         "custom": "Acción personalizada",
-
         "addTeam": "Añadiendo equipo",
         "addTeams": "Añadiendo equipos",
         "deleteTeam": "Eliminando equipo",
-
         "addMatch": "Añadiendo partido",
         "addMatches": "Añadiendo partidos",
         "updateScore": "Actualizando puntuación",
         "deleteMatch": "Eliminando partido",
-
         "addSection": "Añadiendo sección",
         "deleteSection": "Eliminando sección",
         "updateSection": "Actualizando sección",
         "updateSectionIndexes": "Moviendo secciones",
-
         "addQuestion": "Añadiendo pregunta",
         "deleteQuestion": "Eliminando pregunta",
         "updateQuestion": "Actualizando pregunta",
         "moveQuestion": "Moviendo pregunta",
-
         "updateSummary": "Actualizando resumen",
-
         "addInvite": "Añadiendo invitación",
         "deleteInvite": "Eliminando invitación",
         "deleteMember": "Eliminando miembro"
     },
-
     "totalmatches": "Total Matches: {{num}}",
     "match": "Match",
     "red1": "Rojo 1",
@@ -155,7 +140,6 @@
     "exampleteamnumber3": "e.j. 16422",
     "exampleteamnumber4": "e.j. 16423",
     "exampleteamname": "e.j. Tormenta",
-
     "nothingtoseehere": "Nada que ver aquí...",
     "questionadded": "Pregunta añadida correctamente",
     "questiondeleted": "Pregunta eliminada correctamente",
@@ -186,7 +170,6 @@
     "slider": "Deslizador",
     "starsnocolon": "Estrellas",
     "singlechoice": "Opción Única",
-
     "fullyscouted": "Completamente analizado:",
     "partiallyscouted": "Parcialmente analizado:",
     "notscouted": "Sin analizar:",
@@ -194,11 +177,9 @@
     "+addquestion": "+ Añadir Pregunta",
     "questions": "Preguntas:",
     "nooptions": "No hay opciones disponibles",
-
     "maxchoices": "No puede haber más de 10 opciones",
     "maxquestions": "No puede haber más de 30 preguntas",
     "maxsections": "No puede haber más de 10 secciones",
-
     "highestaverage": "Mayor promedio",
     "highestmedian": "Mayor mediana",
     "highestpeak": "Mayor puntuación máxima",
@@ -219,7 +200,6 @@
     "lastplacenopicks": "😢 No hay equipos inferiores para elegir...",
     "back": "Volver",
     "noanswer": "Pregunta aún sin responder",
-
     "totalpoints": "Puntos totales",
     "autonomouspoints": "Puntos autónomos",
     "teleoppoints": "Puntos de TeleOp",
@@ -228,13 +208,11 @@
     "pattern": "Patrón",
     "leave": "Abandonar",
     "base": "Base",
-
     "tips": "Consejos",
     "ballslaunched": "Bolas lanzadas",
     "park": "Aparcar",
     "ballsinflower": "Bolas en Flor",
     "garden": "Jardín",
-
     "tos": "Condiciones del servicio",
     "privacypolicy": "Política de privacidad",
     "resources": "RECURSOS",
@@ -243,8 +221,10 @@
     "ourtiktok": "Nuestro TikTok",
     "ourinstagram": "Nuestro Instagram",
     "socials": "REDES SOCIALES",
-
     "pagenotfound": "Página no encontrada",
     "pagenotfounddesc": "La página que buscas no está disponible o no existe.",
-    "gobackhome": "Volver al inicio"
+    "gobackhome": "Volver al inicio",
+    "admin": "Admin",
+    "addadminwarning": "{{email}} tendrá control total de administrador sobre tu grupo. ¿Seguro que quieres continuar?",
+    "removeadminwarning": "{{email}} perderá el acceso de administrador. ¿Seguro que quieres continuar?"
 }
