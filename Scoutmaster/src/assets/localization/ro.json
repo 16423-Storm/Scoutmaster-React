@@ -7,10 +7,8 @@
     "point2": "Organizează toate datele de scouting într-un singur loc, ușor de folosit",
     "point3": "Concurează mai puternic în fazele eliminatorii",
     "slogan": "Cea mai bună metodă de a face scouting.",
-
     "landingtitle1": "Ce este Scoutmaster?",
     "landingbody1": "Scoutmaster este un instrument de scouting pentru First Tech Challenge care va revoluționa felul în care echipa ta face scouting.",
-
     "emailwithcolon": "E-mail:",
     "passwordwithcolon": "Parolă:",
     "oldpasswordwithcolon": "Parola veche:",
@@ -26,26 +24,22 @@
     "bysigningupyouagree": "Prin crearea unui cont Scoutmaster, ești de acord cu",
     "privacypolicylowercase": "politica de confidențialitate",
     "donthaveaccount": "Nu ai un cont?",
-
     "invalid_credentials": "Nume de utilizator și/sau parolă invalide",
     "email_not_confirmed": "Te rugăm să îți verifici mai întâi e-mailul înainte de a te autentifica",
     "over_request_rate_limit": "Ai făcut prea multe solicitări, te rugăm să aștepți câteva momente înainte de a încerca din nou",
     "other_error": "A apărut o eroare necunoscută",
     "supabase_down_error": "Întâmpinăm probleme la conectarea ta chiar acum, te rugăm să încerci din nou în câteva momente.",
-
     "createnewgroup": "Creează un grup nou",
     "joinexistinggroup": "Alătură-te unui grup existent",
     "joingroup": "Alătură-te grupului",
     "groupid": "ID grup",
     "groupidfindhelp": "Cere acest ID administratorului grupului tău, îl poți găsi în fila de gestionare a grupului din setări",
-
     "home": "Acasă",
     "prescouting": "Prescout",
     "matchscouting": "Scout meci",
     "summary": "Rezumat",
     "competition": "Competiție",
     "settings": "Setări",
-
     "general": "General",
     "account": "Cont",
     "groupmanagement": "Gestionare grup",
@@ -68,7 +62,6 @@
     "maxmemberserror": "Numărul maxim de membri a fost atins, elimină sau retrage invitațiile unor membri pentru a invita mai mulți",
     "duplicateinvite": "Invitație duplicată",
     "loadinggroupdata": "Se încarcă datele grupului",
-
     "warning!": "Atenție!",
     "customwarning": "Dacă treci această competiție pe personalizat, toate datele existente vor fi păstrate, dar nu vor mai fi primite informații noi de la API-ul FTC, iar acest lucru NU poate fi anulat.",
     "compwarning": "Dacă treci la această competiție, toate datele de scouting existente vor fi șterse!",
@@ -81,7 +74,6 @@
     "customnotice": "Dacă vrei să faci scouting la o competiție personalizată, scrie \"CUSTOM\", poți trece și competiția curentă pe personalizat.",
     "listofteams": "Lista echipelor:",
     "addteam": "Adaugă echipă",
-
     "cancel": "Anulează",
     "continue": "Continuă",
     "compsuccess": "Competiția a fost schimbată cu succes!",
@@ -104,37 +96,29 @@
     "ratelimited": "Solicitarea ta pentru {{content}} a fost limitată. Te rugăm să aștepți înainte de a face alte solicitări",
     "teamlimitreached": "Ai atins limita de 500 de echipe",
     "matchlimitreached": "Ai atins limita de 750 de meciuri",
-
     "messageTypes": {
         "compCodeChange": "Se schimbă codul competiției",
         "custom": "Acțiune personalizată",
-
         "addTeam": "Se adaugă echipa",
         "addTeams": "Se adaugă echipele",
         "deleteTeam": "Se șterge echipa",
-
         "addMatch": "Se adaugă meciul",
         "addMatches": "Se adaugă meciurile",
         "updateScore": "Se actualizează scorul",
         "deleteMatch": "Se șterge meciul",
-
         "addSection": "Se adaugă secțiunea",
         "deleteSection": "Se șterge secțiunea",
         "updateSection": "Se actualizează secțiunea",
         "updateSectionIndexes": "Se mută secțiunile",
-
         "addQuestion": "Se adaugă întrebarea",
         "deleteQuestion": "Se șterge întrebarea",
         "updateQuestion": "Se actualizează întrebarea",
         "moveQuestion": "Se mută întrebarea",
-
         "updateSummary": "Se actualizează rezumatul",
-
         "addInvite": "Se adaugă invitația",
         "deleteInvite": "Se șterge invitația",
         "deleteMember": "Se elimină membrul"
     },
-
     "totalmatches": "Total meciuri: {{num}}",
     "match": "Meci",
     "red1": "Roșu 1",
@@ -156,7 +140,6 @@
     "exampleteamnumber3": "ex. 16422",
     "exampleteamnumber4": "ex. 16423",
     "exampleteamname": "ex. Storm",
-
     "nothingtoseehere": "Nu este nimic de văzut aici...",
     "questionadded": "Întrebarea a fost adăugată cu succes",
     "questiondeleted": "Întrebarea a fost ștearsă cu succes",
@@ -187,7 +170,6 @@
     "slider": "Glisor",
     "starsnocolon": "Stele",
     "singlechoice": "Alegere unică",
-
     "fullyscouted": "Scouting complet:",
     "partiallyscouted": "Scouting parțial:",
     "notscouted": "Fără scouting:",
@@ -195,11 +177,9 @@
     "+addquestion": "+ Adaugă întrebare",
     "questions": "Întrebări:",
     "nooptions": "Nu există opțiuni disponibile",
-
     "maxchoices": "Nu poți avea mai mult de 10 opțiuni",
     "maxquestions": "Nu poți avea mai mult de 30 de întrebări",
     "maxsections": "Nu poți avea mai mult de 10 secțiuni",
-
     "highestaverage": "Cea mai mare medie",
     "highestmedian": "Cea mai mare mediană",
     "highestpeak": "Cel mai mare punctaj",
@@ -220,7 +200,6 @@
     "lastplacenopicks": "😢 Nu există echipe mai jos de selectat...",
     "back": "Înapoi",
     "noanswer": "Întrebarea nu a primit încă un răspuns",
-
     "totalpoints": "Puncte totale",
     "autonomouspoints": "Puncte autonom",
     "teleoppoints": "Puncte TeleOp",
@@ -242,22 +221,18 @@
     "tipswithcolon": "Tips:",
     "auto": "Auto",
     "teleop": "TeleOp",
-
     "/400s": "{{num}}/400",
     "/100s": "{{num}}/100",
     "/90s": "{{num}}/90",
     "/80s": "{{num}}/80",
     "/50s": "{{num}}/50",
-
     "morefieldsrequired": "Sunt necesare mai multe câmpuri, apasă editare (creion) pentru a termina",
-
     "path": "Traseul {{num}}",
     "color": "Culoare:",
     "addnewpath": "Adaugă path nou",
     "deletepath": "Șterge path-ul",
     "exit": "Ieșire",
     "paths": "Paths",
-
     "dangerzone": "Zonă periculoasă",
     "leavegroup": "Părăsește grupul:",
     "deleteaccount": "Șterge contul:",
@@ -269,19 +244,15 @@
     "changepasswordwithcolon": "Schimbă parola:",
     "logout": "Deconectare",
     "logoutwithcolon": "Deconectare:",
-
     "errorjoininggroup": "Eroare la alăturarea la grup",
     "creatinggroup": "Se creează grupul",
-
     "pagenotfound": "Pagina nu a fost găsită",
     "pagenotfounddesc": "Pagina pe care o cauți nu este disponibilă sau nu există.",
     "gobackhome": "Înapoi acasă",
-
     "signupsuccess": "Te-ai înregistrat cu succes!",
     "checkemail": "Verifică-ți e-mailul pentru un link de verificare a contului.",
     "agreeToTos": "Ești de acord cu <tos>Termenii și condițiile</tos> noastre?",
     "agreeToPrivacy": "Ești de acord cu <privacy>Politica de confidențialitate</privacy> noastră?",
-
     "tos": "Termeni și condiții",
     "privacypolicy": "Politica de confidențialitate",
     "resources": "RESURSE",
@@ -290,7 +261,6 @@
     "ourtiktok": "TikTok-ul nostru",
     "ourinstagram": "Instagramul nostru",
     "socials": "REȚELE SOCIALE",
-
     "privacy": {
         "effective": "În vigoare din 25 octombrie 2026",
         "learnhowscoutmasterhandles": "Află cum gestionează Scoutmaster informațiile contului și înregistrările de scouting.",
@@ -352,7 +322,6 @@
         "p14": "Dacă ai întrebări despre această Politică de confidențialitate, despre informațiile gestionate de Scoutmaster sau o solicitare privind confidențialitatea, contactează-ne la:",
         "p14/2": "E-mail:"
     },
-
     "terms": {
         "description": "Regulile și condițiile de utilizare a Scoutmaster.",
         "t1": "1. Acceptarea termenilor",
@@ -411,5 +380,8 @@
         "p16": "Dacă ai întrebări despre acești Termeni și condiții, contactează-ne la:",
         "p16/2": "E-mail:",
         "p16/3": "Aceasta este o adresă de e-mail provizorie. Înlocuiește-o cu o adresă de contact funcțională înainte de lansare."
-    }
+    },
+    "admin": "Admin",
+    "addadminwarning": "{{email}} va avea control total de administrator asupra grupului tău, sigur vrei să continui?",
+    "removeadminwarning": "{{email}} va pierde accesul de administrator, sigur vrei să continui?"
 }

@@ -42,6 +42,7 @@ import {
     changePassword,
     deleteGroup,
 } from "../../../scripts/auth";
+import { setAdmin } from "../../../scripts/localstorage/group";
 
 function DashboardSettings() {
     const { t } = useTranslation();
@@ -49,6 +50,15 @@ function DashboardSettings() {
     type SettingsPage = "general" | "account" | "groupmanagement";
 
     const [currentPage, setCurrentPage] = useState<SettingsPage>("general");
+
+    useMembers((state) => state.members);
+    const isAdmin = useIsAdmin();
+
+    useEffect(() => {
+        if (!isAdmin && currentPage === "groupmanagement") {
+            setCurrentPage("general");
+        }
+    }, [isAdmin, currentPage]);
 
     function renderCurrentPage() {
         switch (currentPage) {
@@ -90,7 +100,7 @@ function DashboardSettings() {
                             >
                                 {t("account")}
                             </button>
-                            {useIsAdmin() && (
+                            {isAdmin && (
                                 <button
                                     className={
                                         currentPage === "groupmanagement"
@@ -177,18 +187,22 @@ function DashboardSettings() {
                             >
                                 {t("account")}
                             </button>
-                            <button
-                                className={
-                                    currentPage === "groupmanagement"
-                                        ? "phone-dash-settings-navcontainer-activebutton"
-                                        : ""
-                                }
-                                onClick={() =>
-                                    setCurrentPage("groupmanagement")
-                                }
-                            >
-                                {t("groupmanagement")}
-                            </button>
+
+                            {isAdmin && (
+                                <button
+                                    className={
+                                        currentPage === "groupmanagement"
+                                            ? "phone-dash-settings-navcontainer-activebutton"
+                                            : ""
+                                    }
+                                    onClick={() =>
+                                        setCurrentPage("groupmanagement")
+                                    }
+                                >
+                                    {t("groupmanagement")}
+                                </button>
+                            )}
+
                         </div>
                         <div className="phone-dash-settings-infocontainer">
                             {renderCurrentPage()}
@@ -306,7 +320,12 @@ function GroupPage() {
         useState(false);
 
     const [inviteModalVisible, setInviteModalVisible] = useState(false);
-
+    const [adminChange, setAdminChange] = useState<{
+        id: string;
+        email: string;
+        isAdmin: boolean;
+    } | null>(null);
+    const adminCount = members.filter((member) => member.isAdmin).length;
     return (
         <>
             {deleteMemberWarningVisible && (
@@ -332,7 +351,20 @@ function GroupPage() {
                     }}
                 />
             )}
-
+            {adminChange && (
+                <WarningModal
+                    title={t("warning!")}
+                    message={t(
+                        adminChange.isAdmin ? "addadminwarning" : "removeadminwarning",
+                        { email: adminChange.email },
+                    )}
+                    onCancel={() => setAdminChange(null)}
+                    onContinue={() => {
+                        setAdmin(adminChange.id, adminChange.isAdmin);
+                        setAdminChange(null);
+                    }}
+                />
+            )}
             {inviteModalVisible && (
                 <InviteModal
                     onCancel={() => setInviteModalVisible(false)}
@@ -366,6 +398,21 @@ function GroupPage() {
                                 >
                                     {member.email}
                                 </p>
+                                <label className="dash-settings-admintoggle">
+                                    <input
+                                        type="checkbox"
+                                        checked={member.isAdmin}
+                                        disabled={member.isAdmin && adminCount === 1}
+                                        onChange={(event) =>
+                                            setAdminChange({
+                                                id: member.id,
+                                                email: member.email,
+                                                isAdmin: event.target.checked,
+                                            })
+                                        }
+                                    />
+                                    {t("admin")}
+                                </label>
                                 <FaTrash
                                     onClick={() => {
                                         setTargetEmail(member.email);
@@ -641,8 +688,8 @@ function ChangePasswordModal({
                                 ? "82vh"
                                 : "67vh"
                             : newPassword.length > 0
-                              ? "57vh"
-                              : "42vh",
+                                ? "57vh"
+                                : "42vh",
                     }}
                 >
                     <p className="desktop-warningpopup-title">
@@ -705,12 +752,11 @@ function ChangePasswordModal({
                                     style={{ flexDirection: "column" }}
                                 >
                                     <input
-                                        className={`desktop-signup-input ${
-                                            newPassword.length > 0 &&
+                                        className={`desktop-signup-input ${newPassword.length > 0 &&
                                             !passwordValid
-                                                ? "invalid"
-                                                : ""
-                                        }`}
+                                            ? "invalid"
+                                            : ""
+                                            }`}
                                         id="avoidinputsonspecial"
                                         type={newVisible ? "text" : "password"}
                                         value={newPassword}
@@ -747,17 +793,15 @@ function ChangePasswordModal({
                                         )}
                                     </button>
                                     <p
-                                        className={`desktop-signup-text-hidden ${
-                                            showPasswordRules ? "show" : ""
-                                        }`}
+                                        className={`desktop-signup-text-hidden ${showPasswordRules ? "show" : ""
+                                            }`}
                                     >
                                         {t("mustinclude")}
                                     </p>
 
                                     <ul
-                                        className={`desktop-signup-passwordlist ${
-                                            showPasswordRules ? "show" : ""
-                                        }`}
+                                        className={`desktop-signup-passwordlist ${showPasswordRules ? "show" : ""
+                                            }`}
                                     >
                                         <li
                                             className={inputClass(
