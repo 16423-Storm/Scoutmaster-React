@@ -66,7 +66,7 @@ In your new supabase project, go to SQL Editor, and create a new query. Copy sch
 
 After that, go to Authentication, and then URL Configuration, add http://localhost:5173/choice to the list of allowed URLs.
 
-### Backend Setup (Python / FastAPI)
+### Backend Setup (Python)
 
 Go to the Backend/ directory.
 
@@ -85,7 +85,7 @@ SUPABASE_KEY=your_supabase_key
 
 Replace the placeholder values with credentials from your Supabase project.
 
-### Start the backend server
+### Start the Local Backend Server
 
 While inside the Backend/ directory, run:
 
@@ -95,17 +95,17 @@ uvicorn main:app --reload
 
 This now enables the server for the frontend at http://127.0.0.1:8000
 
-### Frontend Setup (React / Vite)
+### Frontend Setup (React)
 
 Open a second terminal window, navigate to the project root directory, and enter the Scoutmaster/ directory
 
-### Install frontend dependencies
+### Install Frontend Dependencies
 
 ```bash
 npm install
 ```
 
-### Configure frontend environment variables
+### Configure Frontend Env Variables
 
 Create a .env file inside the Scoutmaster/ directory:
 
@@ -118,7 +118,7 @@ VITE_WEB_URL=http://localhost:5173
 
 Replace the placeholder values with the correct values for your project.
 
-### Start the React development server
+### Start the React Local Server
 
 While inside the Scoutmaster/ directory, run:
 
