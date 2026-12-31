@@ -173,7 +173,7 @@ function LandingPage() {
                                     className="phone-landing-contributorlogo"
                                     onClick={() =>
                                         window.open(
-                                            "https://www.instagram.com/sdhs_stormbot16423/",
+                                            "https://www.instagram.com/ftcscoutmaster",
                                             "_blank",
                                             "noopener,noreferrer",
                                         )
