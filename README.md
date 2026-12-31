@@ -27,7 +27,107 @@ The original Scoutmaster was coded in raw HTML, and used Supabase as the backend
 ### New Things We Added
 
 We added on a lot of new things even while using existing systems we learned, these include:
-* Strict schema enforcement
-* Rate limits
-* Proper CORS
-* Optimization of realtime messages to make them smaller and put less load on the server
+
+- Strict schema enforcement
+- Rate limits
+- Proper CORS
+- Optimization of realtime messages to make them smaller and put less load on the server
+
+## Setup
+
+### Prerequisites
+
+Before getting started, ensure you have installed:
+
+- Git
+- Python 3.14.2
+- Node.js 24.12.0
+- A supabase project
+
+Follow these instructions to set up and run the Scoutmaster locally.
+
+### Clone the Repository
+
+Clone the repository and navigate into the project directory:
+
+```bash
+git clone https://github.com/16423-Storm/Scoutmaster-React.git
+cd Scoutmaster-React
+```
+
+The project contains two main directories:
+
+- Backend/ – Python FastAPI backend.
+- Scoutmaster/ – React frontend built with Vite.
+
+### Recreate Supabase
+
+In your new supabase project, go to SQL Editor, and create a new query. Copy schema.sql in Supabase/, paste it in, and run the query. Afterwards, copy rpc.sql from Supabase/ and paste it in another new query and run that too.
+
+After that, go to Authentication, and then URL Configuration, add http://localhost:5173/choice to the list of allowed URLs.
+
+### Backend Setup (Python / FastAPI)
+
+Go to the Backend/ directory.
+
+Install backend dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a .env file inside the Backend/ directory:
+
+```env
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_KEY=your_supabase_key
+```
+
+Replace the placeholder values with credentials from your Supabase project.
+
+### Start the backend server
+
+While inside the Backend/ directory, run:
+
+```bash
+uvicorn main:app --reload
+```
+
+This now enables the server for the frontend at http://127.0.0.1:8000
+
+### Frontend Setup (React / Vite)
+
+Open a second terminal window, navigate to the project root directory, and enter the Scoutmaster/ directory
+
+### Install frontend dependencies
+
+```bash
+npm install
+```
+
+### Configure frontend environment variables
+
+Create a .env file inside the Scoutmaster/ directory:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+VITE_PYTHON_SERVER_URL=http://127.0.0.1:8000
+VITE_WEB_URL=http://localhost:5173
+```
+
+Replace the placeholder values with the correct values for your project.
+
+### Start the React development server
+
+While inside the Scoutmaster/ directory, run:
+
+```bash
+npm run dev
+```
+
+You can now view changes you make to the frontend at http://localhost:5173
+
+### Final Note
+
+Make sure to run both terminals at once while using it so that the frontend has a server to communicate with, and the backend has a frontend to communicate with, etc. A trick to test communication between users is to log in with two separate users on two separate browsers.
